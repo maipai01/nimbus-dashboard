@@ -1,0 +1,177 @@
+:root {
+	--bg: #f4f6f9;
+	--card: #ffffff;
+	--ink: #16202c;
+	--muted: #5d6b7b;
+	--line: #e2e7ee;
+	--accent: #2f6fde;
+	--accent-soft: #e7effd;
+	--ok: #1f9d55;
+	--ok-soft: #e3f5ea;
+	--warn: #c98a00;
+	--warn-soft: #fdf3d9;
+	--bad: #d64545;
+	--bad-soft: #fbe6e6;
+	--rain: #3d7bd9;
+	--shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #0f141b;
+		--card: #171e28;
+		--ink: #e6ebf2;
+		--muted: #93a1b3;
+		--line: #273140;
+		--accent: #6b9cf5;
+		--accent-soft: #1d2a40;
+		--ok: #4cc283;
+		--ok-soft: #15291f;
+		--warn: #e0b040;
+		--warn-soft: #2d2612;
+		--bad: #ef6b6b;
+		--bad-soft: #321a1c;
+		--rain: #6f9ff0;
+		--shadow: none;
+		color-scheme: dark;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+	font-size: 15px;
+	line-height: 1.45;
+}
+
+h1,
+h2,
+h3 {
+	margin: 0;
+	font-weight: 600;
+}
+
+h2 {
+	font-size: 1rem;
+}
+
+.card {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	padding: 16px;
+	box-shadow: var(--shadow);
+	min-width: 0;
+}
+
+.card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.small {
+	font-size: 0.82rem;
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+button {
+	font: inherit;
+	border: 1px solid var(--line);
+	background: var(--card);
+	color: var(--ink);
+	border-radius: 8px;
+	padding: 6px 12px;
+	cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+	border-color: var(--accent);
+}
+
+button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+button.primary {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #fff;
+}
+
+button.danger {
+	background: var(--bad);
+	border-color: var(--bad);
+	color: #fff;
+}
+
+.seg {
+	display: inline-flex;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.seg button {
+	border: 0;
+	border-radius: 0;
+	padding: 4px 10px;
+}
+
+.seg button.on {
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-weight: 600;
+}
+
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	background: var(--accent-soft);
+	color: var(--accent);
+	white-space: nowrap;
+}
+
+.pill.ok {
+	background: var(--ok-soft);
+	color: var(--ok);
+}
+
+.pill.warn {
+	background: var(--warn-soft);
+	color: var(--warn);
+}
+
+.pill.bad {
+	background: var(--bad-soft);
+	color: var(--bad);
+}
+
+.dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentColor;
+}
