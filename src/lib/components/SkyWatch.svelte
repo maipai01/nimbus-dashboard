@@ -5,9 +5,11 @@
 	let { ov, gw }: { ov: Overview; gw: string } = $props();
 	const inf = $derived(ov.inference);
 	const ai = $derived(inf?.ai);
-	const src = $derived(
-		ov.image ? imgUrl(ov.image.annotated_url ?? ov.image.url) + `&v=${ov.image.id}` : null
-	);
+	const src = $derived.by(() => {
+		if (!ov.image) return null;
+		const path = ov.image.annotated_url ?? ov.image.url;
+		return imgUrl(path) + (path.includes('?') ? '&' : '?') + `v=${ov.image.id}`;
+	});
 	let busy = $state(false);
 	async function capture() {
 		busy = true;

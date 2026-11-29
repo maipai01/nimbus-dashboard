@@ -1,13 +1,45 @@
-// Backend base URL. Default: same host as the dashboard, port 8000 (works on the LAN and on localhost).
+// Backend base URL.
+//  - served by the backend (port 8000 / public tunnel): same origin
+//  - `npm run dev` on port 5173: same host, port 8000
 export const API_BASE: string = (
-	import.meta.env.VITE_API_URL || `${location.protocol}//${location.hostname}:8000`
+	import.meta.env.VITE_API_URL ||
+	(location.port === '5173' ? `${location.protocol}//${location.hostname}:8000` : location.origin)
 ).replace(/\/+$/, '');
 
-async function req<T>(path: string, init?: RequestInit): Promise<T> {
+// Password for control buttons (backend DASHBOARD_KEY). Asked once, remembered in this browser.
+const KEY_STORE = 'nimbus_dashboard_key';
+function getKey(): string {
+	try {
+		return localStorage.getItem(KEY_STORE) ?? '';
+	} catch {
+		return '';
+	}
+}
+function setKey(k: string) {
+	try {
+		localStorage.setItem(KEY_STORE, k);
+	} catch {
+		/* private mode */
+	}
+}
+
+async function req<T>(path: string, init?: RequestInit, retry = true): Promise<T> {
+	const write = init?.method && init.method !== 'GET';
 	const r = await fetch(`${API_BASE}${path}`, {
 		...init,
-		headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) }
+		headers: {
+			'Content-Type': 'application/json',
+			...(write ? { 'X-Dashboard-Key': getKey() } : {}),
+			...(init?.headers ?? {})
+		}
 	});
+	if (r.status === 401 && write && retry) {
+		const k = prompt('ใส่รหัสผ่านสำหรับควบคุม Nimbus');
+		if (k) {
+			setKey(k.trim());
+			return req<T>(path, init, false);
+		}
+	}
 	if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
 	return r.json() as Promise<T>;
 }
