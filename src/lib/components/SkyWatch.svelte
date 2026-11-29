@@ -53,6 +53,12 @@
 			<p class="small muted">{ai.reason_th}</p>
 		</div>
 	{/if}
+	{#if ov.ai_usage}
+		<p class="small muted">
+			AI วันนี้ {ov.ai_usage.calls}/{ov.ai_usage.limit} ครั้ง · {ov.ai_usage.tokens.toLocaleString('th-TH')} tokens
+			(เรียกเฉพาะตอนเสี่ยงหรือทุก 30 นาที เพื่อให้ใช้ฟรีได้ทั้งวัน)
+		</p>
+	{/if}
 </div>
 
 <style>

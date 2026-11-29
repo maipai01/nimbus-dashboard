@@ -79,6 +79,7 @@ export type Overview = {
 		dry: boolean;
 	} | null;
 	thresholds: { warn: number; close: number; reopen: number };
+	ai_usage?: { calls: number; tokens: number; limit: number };
 };
 
 export type Point = { t: number; avg: number; min: number; max: number };

@@ -32,7 +32,7 @@
 	<div class="card-head"><h2>Timeline</h2><span class="small muted">การตัดสินใจและเหตุการณ์ล่าสุด</span></div>
 	{#if visible.length}
 		<ol>
-			{#each visible as i (i.time + i.type + i.kind)}
+			{#each visible as i, idx (`${idx}-${i.time}-${i.kind}-${i.type}`)}
 				<li>
 					<span class="t num small muted">{clock(i.time)}</span>
 					<span class="pill {TONE[i.type] ?? ''}">{EVENTS[i.type] ?? i.type}</span>
