@@ -7,8 +7,9 @@ export const METRICS: Record<string, { label: string; unit: string; digits: numb
 	dht22_humidity: { label: 'ความชื้น (DHT22)', unit: '%', digits: 0 },
 	rain: { label: 'ฝน (MH-RD)', unit: '', digits: 0 },
 	cover_angle_deg: { label: 'มุมหลังคา', unit: '°', digits: 1 },
+	wind_tilt_deg: { label: 'ใบรับลมเอียง', unit: '°', digits: 1 },
 	gust_index: { label: 'ดัชนีลมกระโชก', unit: '×', digits: 2 },
-	cover_closed: { label: 'Reed (ปิดสนิท)', unit: '', digits: 0 }
+	cover_closed: { label: 'Reed (ราวหุบสุด)', unit: '', digits: 0 }
 };
 
 export const COMPONENTS: Record<string, string> = {
@@ -22,13 +23,13 @@ export const COMPONENTS: Record<string, string> = {
 };
 
 export const EVENTS: Record<string, string> = {
-	close: 'สั่งปิดหลังคา',
-	open: 'สั่งเปิดหลังคา',
+	close: 'สั่งหุบราว',
+	open: 'สั่งกางราว',
 	warn: 'เตือนล่วงหน้า',
 	notify: 'แจ้งเตือน (โหมด Manual)',
-	cover_blocked: 'หลังคาติดขัด → เปิดกลับ',
-	cover_jammed: 'ปิดไม่สนิท',
-	offline_close: 'ปิดเองตอนเน็ตหลุด',
+	cover_blocked: 'ราวติดขัด → กางกลับ',
+	cover_jammed: 'หุบไม่สุด',
+	offline_close: 'หุบเองตอนเน็ตหลุด',
 	laundry_start: 'เริ่มตากผ้า',
 	laundry_stop: 'เลิกนับเวลาตากผ้า',
 	laundry_dry: 'ผ้าแห้งแล้ว',

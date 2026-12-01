@@ -6,7 +6,7 @@
 
 	let { gw, range }: { gw: string; range: string } = $props();
 
-	const CHOICES = ['temperature', 'humidity', 'pressure', 'lux', 'cover_angle_deg', 'gust_index', 'rain'];
+	const CHOICES = ['temperature', 'humidity', 'pressure', 'lux', 'wind_tilt_deg', 'gust_index', 'rain'];
 	let selected = $state<string>('temperature');
 	let data = $state<History | null>(null);
 	let error = $state('');

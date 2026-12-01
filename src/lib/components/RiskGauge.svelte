@@ -20,7 +20,7 @@
 	};
 	const comps = $derived(Object.entries(d?.components ?? {}).sort((a, b) => b[1] - a[1]));
 	const label = $derived(
-		tone === 'bad' ? 'เสี่ยงสูง – ปิดหลังคา' : tone === 'warn' ? 'เริ่มเสี่ยง – เตือนล่วงหน้า' : 'ปลอดภัย'
+		tone === 'bad' ? 'เสี่ยงสูง – หุบราว' : tone === 'warn' ? 'เริ่มเสี่ยง – เตือนล่วงหน้า' : 'ปลอดภัย'
 	);
 </script>
 

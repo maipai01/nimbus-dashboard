@@ -7,8 +7,8 @@
 	const m = $derived(ov.metrics);
 	const wet = $derived(m.rain?.value === 1);
 	const STATE: Record<string, [string, string]> = {
-		open: ['เปิดอยู่', 'ok'],
-		closed: ['ปิดแล้ว', 'warn'],
+		open: ['กางอยู่', 'ok'],
+		closed: ['หุบแล้ว', 'warn'],
 		moving: ['กำลังเคลื่อน', 'warn'],
 		unknown: ['ไม่ทราบ', '']
 	};
@@ -28,7 +28,7 @@
 
 <div class="card">
 	<div class="card-head">
-		<h2>หลังคา (Cover)</h2>
+		<h2>ราวตากผ้า</h2>
 		<span class="pill {st[1]}"><span class="dot"></span>{st[0]}</span>
 	</div>
 	<div class="grid">
@@ -37,12 +37,12 @@
 			<b>{m.rain ? (wet ? '💧 เปียก' : 'แห้ง') : '–'}</b>
 		</div>
 		<div class="tile">
-			<span class="muted small">มุมหลังคา (MPU6050)</span>
-			<b class="num">{fmt(m.cover_angle_deg?.value, 1)}°</b>
+			<span class="muted small">ใบรับลมเอียง (MPU6050)</span>
+			<b class="num">{fmt(m.wind_tilt_deg?.value, 1)}°</b>
 		</div>
 		<div class="tile">
 			<span class="muted small">Reed switch</span>
-			<b>{m.cover_closed ? (m.cover_closed.value === 1 ? 'ปิดสนิท' : 'ไม่ชิด') : '–'}</b>
+			<b>{m.cover_closed ? (m.cover_closed.value === 1 ? 'หุบสุดแล้ว' : 'ยังไม่หุบสุด') : '–'}</b>
 		</div>
 		<div class="tile">
 			<span class="muted small">ลมกระโชก</span>
@@ -63,13 +63,13 @@
 		</div>
 	</div>
 	<div class="row">
-		<button class="primary" disabled={busy} onclick={() => run(() => api.cover(gw, 'open'))}>เปิดหลังคา</button>
+		<button class="primary" disabled={busy} onclick={() => run(() => api.cover(gw, 'open'))}>กางราว</button>
 		<button class="danger" disabled={busy} onclick={() => run(() => api.cover(gw, 'close'))}>
-			ปิดหลังคา (Safe-Close)
+			หุบราว (Safe-Close)
 		</button>
 	</div>
 	{#if g.closed_by_system}
-		<p class="small muted">ระบบเป็นผู้ปิด — จะเปิดกลับเองเมื่อ Risk ต่ำกว่า {ov.thresholds.reopen} ติดกัน 3 รอบ</p>
+		<p class="small muted">ระบบเป็นผู้หุบ — จะกางกลับเองเมื่อ Risk ต่ำกว่า {ov.thresholds.reopen} ติดกัน 3 รอบ</p>
 	{/if}
 </div>
 
